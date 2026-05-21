@@ -1,0 +1,11 @@
+services:
+  mlflow:
+    image: python:3.10-slim
+    container_name: mlflow_server
+    ports:
+      - "5000:5000"
+    volumes:
+      - /home/dario/Github/Vibe&Codas/mlflow_data:/home/dario/Github/Vibe&Codas/mlflow_data
+    working_dir: /home/dario/Github/Vibe&Codas/mlflow_data
+    command: >
+      bash -c "pip install mlflow && mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:///mlflow.db --default-artifact-root '/home/dario/Github/Vibe&Codas/mlflow_data/artifacts'"
